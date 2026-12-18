@@ -7,9 +7,9 @@ If you need to make an Amazon Pay API call that uses the mws.amazonservices.com|
 
 ## Requirements
 
-* PHP 5.6.1 or higher, but highly recommended to use only the latest PHP version, and update often, to ensure current security fixes are applied
+* PHP 8.3 or higher, but highly recommended to use only the latest PHP version, and update often, to ensure current security fixes are applied
 * Curl 7.18 or higher
-* phpseclib 3.0.34 or higher
+* phpseclib 4.0 or higher
 
 ## SDK Installation
 

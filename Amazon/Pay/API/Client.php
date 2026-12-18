@@ -3,7 +3,7 @@
 
     namespace Amazon\Pay\API;
 
-    use phpseclib3\Crypt\RSA;
+    use phpseclib4\Crypt\RSA;
 
     require_once 'ClientInterface.php';
     require_once 'ReportingClientInterface.php';
@@ -14,7 +14,7 @@
  
     class Client implements ClientInterface, ReportingClientInterface, MerchantOnboardingClientInterface, AccountManagementClientInterface, DisputeClientInterface
     {
-        const SDK_VERSION = '2.8.1';
+        const SDK_VERSION = '3.0.0';
         const SDK_LANGUAGE = 'PHP';
         const HASH_ALGORITHM = 'sha256';
         const API_VERSION = 'v2';
@@ -502,8 +502,7 @@
                 $rsa = RSA::loadPrivateKey(substr($normalized_key_spec, $armor_offset))->withSaltLength($salt_length);
             } else {
                 // Suppress warnings so file_get_contents() never leaks the raw value.
-                // (error_clear_last() is PHP 7+; the handler alone is enough to keep
-                // error_get_last() clean, and avoiding it keeps this PHP 5.6-compatible.)
+                // The handler alone is enough to keep error_get_last() clean.
                 set_error_handler(function () { return true; });
                 try {
                     $contents = file_get_contents($key_spec);

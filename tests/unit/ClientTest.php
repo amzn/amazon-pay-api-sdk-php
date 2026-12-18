@@ -4,7 +4,7 @@
     include 'vendor/autoload.php';
     require_once 'Amazon/Pay/API/Client.php';
 
-    use phpseclib3\Crypt\RSA;
+    use phpseclib4\Crypt\RSA;
     use PHPUnit\Framework\TestCase;
 
     class ClientTest extends TestCase
@@ -324,7 +324,14 @@
 
         private function verifySignature($plaintext, $signature) {
             $rsa = RSA::loadPrivateKey(file_get_contents(self::$privateKeyPath))->withSaltLength(substr( $plaintext, 0, 22 ) === 'AMZN-PAY-RSASSA-PSS-V2' ? 32 : 20 );
-            return $rsa->getPublicKey()->verify($plaintext, base64_decode($signature));
+            // phpseclib4 auto-detects the PSS salt length on verify by default; disable that so
+            // the expected salt length (20 or 32) is actually enforced.
+            RSA::disableSaltLengthDiscovery();
+            try {
+                return $rsa->getPublicKey()->verify($plaintext, base64_decode($signature));
+            } finally {
+                RSA::enableSaltLengthDiscovery();
+            }
         }
 
         public function testGenerateButtonSignature() {

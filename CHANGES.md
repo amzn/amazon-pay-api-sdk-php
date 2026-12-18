@@ -1,3 +1,8 @@
+### Version 3.0.0 - December 2026
+* **Breaking:** The minimum supported PHP version is now 8.3 (was 5.6.1). PHP 8.1 and older are end-of-life and did not receive the 2026 security fixes, including PHP2Shell (CVE-2026-109618, CVE-2026-109619); PHP 8.2 reaches end-of-life on 31 December 2026 (#59)
+* **Breaking:** Upgraded `phpseclib/phpseclib` from `^3.0.34` to `^4.0`. phpseclib 4 renames its namespace from `phpseclib3` to `phpseclib4`; if you catch `phpseclib3\Exception\*` classes, update them to `phpseclib4\Exception\*` (#59)
+* Upgraded `phpunit/phpunit` (dev) from `^8` to `^12.5` (#59)
+
 ### Version 2.8.1 - October 2026
 * Region is now optional for `generateButtonSignature`; validated immediately when supplied
 * Fixed `Client` to no longer include the private key value in exception messages when it cannot be loaded, and to correctly recognize any PEM-armored key format
